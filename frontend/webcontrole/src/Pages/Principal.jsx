@@ -6,6 +6,7 @@ import TelaLed from '../Pages/TelaLed';
 import BoiaStatus from '../Pages/BoiaStatus';
 import Temp_Umid from '../Pages/Temp_Umid';
 import SensorSolo from '../Pages/SensorSolo';
+import JoystickLinktickLink from '../Pages/Joystick';
 
 const styles = {
   container: {
@@ -96,6 +97,9 @@ export default function Principal() {
             <Link to="/SensorSolo" style={styles.link} onClick={() => setMenuAberto(false)}>
               <PiHouseBold /> Sensor Solo
             </Link>
+            <Link to="/joystick" style={styles.link} onClick={() => setMenuAberto(false)}>
+              <PiHouseBold /> Joystick
+            </Link>
           </nav>
         </section>
       )}
@@ -114,6 +118,7 @@ export default function Principal() {
             <Route path="/statusBoia" element={<BoiaStatus />} />
             <Route path="/tempUmid" element={<Temp_Umid />} />
             <Route path="/SensorSolo" element={<SensorSolo />} />
+          <Route path= "/Joystick" element={<JoystickLinktickLink />} key="Joystick" />
           </Routes>
         </main>
       </section>

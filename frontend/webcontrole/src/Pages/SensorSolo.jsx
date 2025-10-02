@@ -41,50 +41,61 @@ export default function SensorSoloStatus() {
         fontFamily: "system-ui, sans-serif",
       }}
     >
-      <h1 style={{ marginBottom: "20px", fontSize: "1.6rem" }}>🌱 Sensor de Umidade do Solo</h1>
+      <h1 style={{ marginBottom: "20px", fontSize: "1.6rem" }}>
+        🌱 Sensor de Umidade do Solo
+      </h1>
 
       {loading && (
-        <p style={{ color: "#aaa", fontStyle: "italic" }}>Carregando status...</p>
+        <p style={{ color: "#aaa", fontStyle: "italic" }}>
+          Carregando status...
+        </p>
       )}
+
       {error && (
         <p style={{ color: "#ff4d4d", fontWeight: 600 }}>{error}</p>
       )}
 
       {!loading && !error && (
-        <>
-          <p style={{ fontSize: "1.2rem", fontWeight: 600, marginBottom: "16px" }}>
-            Status do Solo:{" "}
-            <span
-              style={{
-                fontWeight: "bold",
-                color: statusSolo === "UMIDO" ? "#4ade80" : "#facc15",
-              }}
-            >
-              {statusSolo === "UMIDO" ? "ÚMIDO" : "SECO"}
-            </span>
-          </p>
-
-          <a
-            href="https://wokwi.com/projects/441180063319136257"
-            target="_blank"
-            rel="noopener noreferrer"
+        <p
+          style={{
+            fontSize: "1.2rem",
+            fontWeight: 600,
+            marginBottom: "16px",
+          }}
+        >
+          Status do Solo:{" "}
+          <span
             style={{
-              display: "inline-block",
-              padding: "12px 20px",
-              background: "#3b82f6",
-              color: "#fff",
-              borderRadius: "12px",
-              textDecoration: "none",
-              fontWeight: 600,
-              transition: "background 0.3s ease",
+              fontWeight: "bold",
+              color: statusSolo === "UMIDO" ? "#4ade80" : "#facc15",
             }}
-            onMouseOver={(e) => (e.target.style.background = "#2563eb")}
-            onMouseOut={(e) => (e.target.style.background = "#3b82f6")}
           >
-            🚀 Abrir Wokwi
-          </a>
-        </>
+            {statusSolo === "UMIDO" ? "ÚMIDO" : "SECO"}
+          </span>
+        </p>
       )}
+
+      {/* Link sempre visível */}
+      <a
+        href="https://wokwi.com/projects/441180063319136257"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: "inline-block",
+          marginTop: "20px",
+          padding: "12px 20px",
+          background: "#3b82f6",
+          color: "#fff",
+          borderRadius: "12px",
+          textDecoration: "none",
+          fontWeight: 600,
+          transition: "background 0.3s ease",
+        }}
+        onMouseOver={(e) => (e.target.style.background = "#2563eb")}
+        onMouseOut={(e) => (e.target.style.background = "#3b82f6")}
+      >
+        🚀 Abrir Wokwi
+      </a>
     </div>
   );
 }
